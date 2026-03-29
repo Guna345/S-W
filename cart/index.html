@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Sketch N Wear</title>
+    
+    <!-- Google Fonts: Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../style.css">
+    
+    <style>
+        /* Cart specific adaptations for structural requirements */
+        :root {
+            --radius-md: 12px;
+            --radius-pill: 30px;
+        }
+
+        .cart-page {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: var(--sp-6) var(--sp-4);
+        }
+        
+        @media (min-width: 768px) {
+            .cart-page {
+                padding: var(--sp-10) var(--sp-8);
+            }
+        }
+
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: var(--sp-6);
+        }
+        .breadcrumbs a {
+            color: var(--text-main);
+            transition: color 0.2s;
+        }
+        .breadcrumbs a:hover {
+            color: var(--accent-secondary);
+        }
+
+        .cart-header {
+            margin-bottom: var(--sp-8);
+        }
+        .cart-title {
+            font-size: 2.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        /* Two Panel Layout */
+        .cart-layout {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-8);
+            position: relative;
+        }
+
+        @media (min-width: 1024px) {
+            .cart-layout {
+                flex-direction: row;
+                align-items: flex-start;
+                gap: var(--sp-10);
+            }
+        }
+
+        /* Left: Cart Items */
+        .cart-items-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-5);
+        }
+
+        .cart-item {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-4);
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: var(--sp-4);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s;
+        }
+
+        .cart-item:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+            border-color: var(--text-main);
+        }
+
+        @media (min-width: 640px) {
+            .cart-item {
+                flex-direction: row;
+                align-items: center;
+                gap: var(--sp-6);
+                padding: var(--sp-4);
+            }
+        }
+
+        .item-img-wrap {
+            flex-shrink: 0;
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+        }
+
+        @media (min-width: 640px) {
+            .item-img-wrap {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        .item-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .item-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .item-meta {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .item-price {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-top: auto;
+        }
+
+        .item-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--sp-4);
+            margin-top: var(--sp-2);
+        }
+
+        @media (min-width: 640px) {
+            .item-actions {
+                flex-direction: column;
+                align-items: flex-end;
+                justify-content: space-between;
+                height: 120px;
+                margin-top: 0;
+            }
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            background: var(--bg-main);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            background: transparent;
+            border: none;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background 0.15s;
+        }
+
+        .qty-btn:hover {
+            background: var(--border-color);
+            color: #fff;
+        }
+
+        .qty-value {
+            width: 32px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .remove-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            font-family: inherit;
+            transition: all 0.2s;
+            padding: 8px 12px;
+            border-radius: var(--radius-pill);
+        }
+
+        .remove-btn:hover {
+            color: #d32f2f;
+            background: rgba(211, 47, 47, 0.1);
+        }
+
+        /* Right: Order Summary */
+        .summary-panel {
+            flex: 0 0 100%;
+        }
+
+        @media (min-width: 1024px) {
+            .summary-panel {
+                flex: 0 0 420px;
+                position: sticky;
+                top: 100px;
+            }
+        }
+
+        .summary-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: var(--sp-6);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Required soft shadow */
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-5);
+        }
+
+        .summary-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: var(--sp-3);
+        }
+
+        .summary-rows {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-3);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .summary-row.total {
+            font-size: 1.5rem;
+            font-weight: 800;
+            padding-top: var(--sp-3);
+            border-top: 2px dashed var(--border-color);
+            margin-top: var(--sp-2);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            border-radius: var(--radius-pill);
+            margin-top: var(--sp-2);
+            justify-content: center;
+            font-size: 1rem;
+            padding: 16px;
+        }
+
+        /* Newsletter Section (Reused from index but adapted for spacing if needed) */
+        .newsletter-section {
+            margin-top: var(--sp-12);
+        }
+
+    </style>
+</head>
+<body class="streetwear-theme">
+    
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="/" class="brand">Sketch N Wear</a>
+            
+            <nav class="main-nav">
+                <a href="/collections" class="nav-link">Shop</a>
+                <a href="/customize" class="nav-link">Customize</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="search-wrap">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="search" placeholder="Search products..." aria-label="Search">
+                </div>
+                
+                <a href="/cart" class="icon-btn" aria-label="Cart"><i data-lucide="shopping-cart"></i></a>
+                <a href="/wishlist" class="icon-btn" aria-label="Wishlist"><i data-lucide="heart"></i></a>
+                <a href="/login" class="icon-btn" aria-label="Account"><i data-lucide="user"></i></a>
+                
+                <button class="menu-btn mobile-only"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="cart-page fade-up stagger-1 visible">
+        
+        <div class="breadcrumbs">
+            <a href="/">Home</a> 
+            <i data-lucide="chevron-right" style="width: 16px; height: 16px;"></i>
+            <span>Cart</span>
+        </div>
+
+        <div class="cart-header">
+            <h1 class="cart-title">Your Cart</h1>
+        </div>
+
+        <div class="cart-layout">
+            
+            <!-- Left: Cart Items -->
+            <div class="cart-items-panel">
+                
+                <!-- Item 1 -->
+                <div class="cart-item">
+                    <div class="item-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&q=80&w=400&h=400" alt="Gradient Graphic T-shirt">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-name"><a href="/collections/gradient-graphic-tshirt" style="color: inherit;">Gradient Graphic T-shirt</a></h3>
+                        <p class="item-meta">Size: Large · Color: White</p>
+                        <div class="item-price">$145</div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="remove-btn" aria-label="Remove item">
+                            <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i> Remove
+                        </button>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" aria-label="Decrease quantity"><i data-lucide="minus" style="width: 14px; height: 14px;"></i></button>
+                            <span class="qty-value">1</span>
+                            <button class="qty-btn" aria-label="Increase quantity"><i data-lucide="plus" style="width: 14px; height: 14px;"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="cart-item">
+                    <div class="item-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&q=80&w=400&h=400" alt="Polo with Tipping Details">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-name"><a href="/collections/polo-tipping" style="color: inherit;">Polo with Tipping Details</a></h3>
+                        <p class="item-meta">Size: Medium · Color: Red</p>
+                        <div class="item-price">$180</div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="remove-btn" aria-label="Remove item">
+                            <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i> Remove
+                        </button>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" aria-label="Decrease quantity"><i data-lucide="minus" style="width: 14px; height: 14px;"></i></button>
+                            <span class="qty-value">1</span>
+                            <button class="qty-btn" aria-label="Increase quantity"><i data-lucide="plus" style="width: 14px; height: 14px;"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="cart-item">
+                    <div class="item-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?auto=format&fit=crop&q=80&w=400&h=400" alt="Skinny Fit Jeans">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-name"><a href="/collections/skinny-fit-jeans" style="color: inherit;">Skinny Fit Jeans</a></h3>
+                        <p class="item-meta">Size: Large · Color: Blue</p>
+                        <div class="item-price">$240</div>
+                    </div>
+                    <div class="item-actions">
+                        <button class="remove-btn" aria-label="Remove item">
+                            <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i> Remove
+                        </button>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" aria-label="Decrease quantity"><i data-lucide="minus" style="width: 14px; height: 14px;"></i></button>
+                            <span class="qty-value">1</span>
+                            <button class="qty-btn" aria-label="Increase quantity"><i data-lucide="plus" style="width: 14px; height: 14px;"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right: Order Summary -->
+            <aside class="summary-panel">
+                <div class="summary-card">
+                    <h2 class="summary-title">Order Summary</h2>
+                    
+                    <div class="summary-rows">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span>$565</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Estimated Tax</span>
+                            <span>$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span>Calculated at checkout</span>
+                        </div>
+                        
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span>$565.00</span>
+                        </div>
+                    </div>
+
+                    <a href="/checkout" class="btn btn-primary checkout-btn">
+                        <span>Go to Checkout <i data-lucide="arrow-right" style="width:18px;height:18px;margin-left:4px;"></i></span>
+                    </a>
+                </div>
+            </aside>
+            
+        </div>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section" style="margin-top: 60px;">
+            <div class="newsletter-box brutal-box">
+                <div class="newsletter-content">
+                    <h2 class="newsletter-title" style="text-transform: uppercase;">Stay up to date about our latest offers</h2>
+                </div>
+                <!-- Re-using existing input aesthetic -->
+                <form class="newsletter-form" onsubmit="event.preventDefault()">
+                    <div class="input-wrap">
+                        <i data-lucide="mail"></i>
+                        <input type="email" placeholder="Enter your email address" required style="border-radius: var(--radius-pill); font-family: inherit;">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="border-radius: var(--radius-pill);">
+                        <span>Subscribe to Newsletter</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer brutal-footer">
+        <div class="footer-top">
+            <div class="footer-brandbox">
+                <a href="/" class="brand footer-brand">Sketch N Wear</a>
+                <p class="footer-desc">We have clothes that suit your style and better quality so you can enjoy your shopping.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links-grid">
+                <div class="footer-col">
+                    <h3 class="footer-heading">Company</h3>
+                    <ul>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/features">Features</a></li>
+                        <li><a href="/works">Works</a></li>
+                        <li><a href="/career">Career</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-heading">Help</h3>
+                    <ul>
+                        <li><a href="/support">Customer Support</a></li>
+                        <li><a href="/delivery">Delivery Details</a></li>
+                        <li><a href="/terms">Terms & Conditions</a></li>
+                        <li><a href="/privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <!-- Other footer columns exist logically but abbreviated for layout replication -->
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="copyright">Sketch N Wear. All rights reserved.</p>
+            <div class="payment-methods">
+                <span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>PayPal</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

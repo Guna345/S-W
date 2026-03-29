@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Sketch N Wear</title>
+    
+    <!-- Google Fonts: Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../style.css">
+    
+    <style>
+        /* Collections specific adaptations to maintain color theme while honoring the user's specific Shop layout constraints */
+        :root {
+            /* Adjusting shapes to match constraints: 12px cards, 30px buttons */
+            --radius-md: 12px;
+            --radius-pill: 30px;
+            /* Adjusting shadows to be soft/subtle elevation while keeping the dark/vibrant theme color */
+            --shadow-solid: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-solid-hover: 0 12px 24px rgba(0, 0, 0, 0.12);
+            --shadow-solid-sm: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .brutal-card {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 2px solid var(--border-color); /* Kept for the color theme */
+        }
+        
+        .product-img {
+            border-bottom: 2px solid var(--border-color);
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+            border: none;
+        }
+
+        .btn {
+            border-radius: var(--radius-pill);
+        }
+
+        .icon-btn, .wishlist-btn {
+            border-radius: 50%;
+        }
+
+        /* Shop Layout */
+        .shop-page {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: var(--sp-6) var(--sp-4);
+        }
+
+        @media (min-width: 768px) {
+            .shop-page {
+                padding: var(--sp-8) var(--sp-8);
+            }
+        }
+
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: var(--sp-6);
+        }
+        .breadcrumbs a {
+            color: var(--text-main);
+            transition: color 0.2s;
+        }
+        .breadcrumbs a:hover {
+            color: var(--accent-secondary);
+        }
+
+        .shop-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: var(--sp-8);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: var(--sp-4);
+        }
+
+        .shop-title h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .shop-meta {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .shop-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--sp-8);
+        }
+
+        @media (min-width: 1024px) {
+            .shop-layout {
+                grid-template-columns: 260px 1fr;
+            }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-6);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-3);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: var(--sp-4);
+        }
+
+        .filter-group:last-child {
+            border-bottom: none;
+        }
+
+        .filter-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .checkbox-box {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            background: var(--bg-card);
+        }
+
+        .filter-checkbox:hover .checkbox-box {
+            border-color: var(--accent-secondary);
+        }
+
+        .filter-checkbox input:checked + .checkbox-box {
+            background: var(--accent-primary);
+            border-color: var(--border-color);
+        }
+
+        .filter-checkbox input:checked + .checkbox-box::after {
+            content: "✓";
+            font-size: 14px;
+            font-weight: 800;
+            color: #000;
+        }
+
+        /* Product Grid */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--sp-6);
+        }
+
+        @media (min-width: 640px) {
+            .shop-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .shop-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1440px) {
+            .shop-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .product-card {
+            transition: all 0.2s ease-in-out;
+            padding: var(--sp-3);
+        }
+
+        .product-card:hover {
+            transform: scale(1.03);
+            box-shadow: var(--shadow-solid-hover);
+        }
+
+        .product-card .btn {
+            width: 100%;
+            margin-top: var(--sp-4);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.2s ease-in-out;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .product-card .btn {
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+        }
+
+        .product-card:hover .btn {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Filter Controls */
+        .shop-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--sp-6);
+        }
+        
+        .brutal-select {
+            padding: 8px 16px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card);
+            border-radius: var(--radius-pill);
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body class="streetwear-theme">
+    
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="/" class="brand">Sketch N Wear</a>
+            
+            <nav class="main-nav">
+                <a href="/collections" class="nav-link">Shop</a>
+                <a href="/customize" class="nav-link">Customize</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="search-wrap">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="search" placeholder="Search products..." aria-label="Search">
+                </div>
+                
+                <a href="/cart" class="icon-btn" aria-label="Cart"><i data-lucide="shopping-cart"></i></a>
+                <a href="/wishlist" class="icon-btn" aria-label="Wishlist"><i data-lucide="heart"></i></a>
+                <a href="/login" class="icon-btn" aria-label="Account"><i data-lucide="user"></i></a>
+                
+                <button class="menu-btn mobile-only"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="shop-page fade-up stagger-1 visible">
+        
+        <div class="breadcrumbs">
+            <a href="/">Home</a> 
+            <i data-lucide="chevron-right" style="width: 16px; height: 16px;"></i>
+            <span>Shop</span>
+        </div>
+
+        <div class="shop-header-top">
+            <div class="shop-title">
+                <h1>Shop</h1>
+                <p class="shop-meta">Showing 1-11 of 11 Products</p>
+            </div>
+            <div class="shop-sort">
+                <select class="brutal-select" aria-label="Sort by">
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="shop-layout">
+            
+            <!-- Sidebar Filters -->
+            <aside class="sidebar">
+                <div class="filter-group">
+                    <h3 class="filter-title">Price</h3>
+                    <div class="filter-options">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" style="display:none;" />
+                            <div class="checkbox-box"></div>
+                            $0 - $50
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" style="display:none;" />
+                            <div class="checkbox-box"></div>
+                            $50 - $100
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" style="display:none;" checked />
+                            <div class="checkbox-box"></div>
+                            $100 - $200
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" style="display:none;" />
+                            <div class="checkbox-box"></div>
+                            $200 +
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3 class="filter-title">Colors</h3>
+                    <div class="filter-options">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" style="display:none;" checked />
+                            <div class="checkbox-box"></div>
+                            Black
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" style="display:none;" />
+                            <div class="checkbox-box"></div>
+                            White
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" style="display:none;" />
+                            <div class="checkbox-box"></div>
+                            Blue
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" style="display:none;" />
+                            <div class="checkbox-box"></div>
+                            Green
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3 class="filter-title">Size</h3>
+                    <div class="filter-options">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" style="display:none;" />
+                            <div class="checkbox-box"></div>
+                            Small (S)
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" style="display:none;" checked />
+                            <div class="checkbox-box"></div>
+                            Medium (M)
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" style="display:none;" checked />
+                            <div class="checkbox-box"></div>
+                            Large (L)
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" style="display:none;" />
+                            <div class="checkbox-box"></div>
+                            Extra Large (XL)
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <div class="shop-grid">
+                
+                <!-- Product 1 -->
+                <article class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=400&h=533" alt="ONE LIFE Graphic T-shirt">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                        <div class="badge-tag accent">-40%</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">ONE LIFE Graphic T-shirt</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                            <span style="font-size: 0.8rem; margin-left:4px; font-weight: 700;">4.5</span>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$260</span>
+                            <span class="old-price">$300</span>
+                        </div>
+                        <button class="btn btn-primary"><span>Add to Cart</span></button>
+                    </div>
+                </article>
+
+                <!-- Product 2 -->
+                <article class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&q=80&w=400&h=533" alt="Gradient Graphic T-shirt">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                        <div class="badge-tag accent">-20%</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Gradient Graphic T-shirt</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                            <span style="font-size: 0.8rem; margin-left:4px; font-weight: 700;">4.5/5</span>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$145</span>
+                            <span class="old-price">$260</span>
+                        </div>
+                        <button class="btn btn-primary"><span>Add to Cart</span></button>
+                    </div>
+                </article>
+
+                <!-- Product 3 -->
+                <article class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&q=80&w=400&h=533" alt="Polo with Tipping Details">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Polo with Tipping Details</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                            <span style="font-size: 0.8rem; margin-left:4px; font-weight: 700;">4.8/5</span>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$180</span>
+                        </div>
+                        <button class="btn btn-primary"><span>Add to Cart</span></button>
+                    </div>
+                </article>
+
+                <!-- Product 4 -->
+                <article class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?auto=format&fit=crop&q=80&w=400&h=533" alt="Skinny Fit Jeans">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                        <div class="badge-tag accent">-20%</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Skinny Fit Jeans</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                            <span style="font-size: 0.8rem; margin-left:4px; font-weight: 700;">4.5/5</span>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$240</span>
+                            <span class="old-price">$260</span>
+                        </div>
+                        <button class="btn btn-primary"><span>Add to Cart</span></button>
+                    </div>
+                </article>
+
+                <!-- Product 5 -->
+                <article class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1593726850114-11880fbbe8c9?auto=format&fit=crop&q=80&w=400&h=533" alt="Striped Casual Shirt">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                        <div class="badge-tag accent">-20%</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Striped Casual Shirt</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star"></i>
+                            <span style="font-size: 0.8rem; margin-left:4px; font-weight: 700;">4.2/5</span>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$120</span>
+                            <span class="old-price">$150</span>
+                        </div>
+                        <button class="btn btn-primary"><span>Add to Cart</span></button>
+                    </div>
+                </article>
+
+                <!-- Product 6 -->
+                <article class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&q=80&w=400&h=533" alt="Vertical Striped Shirt">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                        <div class="badge-tag accent">-15%</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Vertical Striped Shirt</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                            <span style="font-size: 0.8rem; margin-left:4px; font-weight: 700;">4.6/5</span>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$210</span>
+                            <span class="old-price">$240</span>
+                        </div>
+                        <button class="btn btn-primary"><span>Add to Cart</span></button>
+                    </div>
+                </article>
+
+                <!-- Product 7 -->
+                <article class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1542280655-f8516ee71f30?auto=format&fit=crop&q=80&w=400&h=533" alt="Graphic T-shirt">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Graphic T-shirt</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                            <span style="font-size: 0.8rem; margin-left:4px; font-weight: 700;">4.5/5</span>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$145</span>
+                        </div>
+                        <button class="btn btn-primary"><span>Add to Cart</span></button>
+                    </div>
+                </article>
+
+                <!-- Product 8 -->
+                <article class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&q=80&w=400&h=533" alt="Cargo Shorts">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Cargo Shorts</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star"></i>
+                            <span style="font-size: 0.8rem; margin-left:4px; font-weight: 700;">4.0/5</span>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$90</span>
+                        </div>
+                        <button class="btn btn-primary"><span>Add to Cart</span></button>
+                    </div>
+                </article>
+
+                <!-- Product 9 -->
+                <article class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&q=80&w=400&h=533" alt="Faded Skinny Jeans">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Faded Skinny Jeans</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                            <span style="font-size: 0.8rem; margin-left:4px; font-weight: 700;">4.7/5</span>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$210</span>
+                        </div>
+                        <button class="btn btn-primary"><span>Add to Cart</span></button>
+                    </div>
+                </article>
+
+                <!-- Product 10 -->
+                <article class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&q=80&w=400&h=533" alt="Oversized Cotton Tee">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                        <div class="badge-tag accent">-30%</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Oversized Cotton Tee</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                            <span style="font-size: 0.8rem; margin-left:4px; font-weight: 700;">4.3/5</span>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$85</span>
+                            <span class="old-price">$120</span>
+                        </div>
+                        <button class="btn btn-primary"><span>Add to Cart</span></button>
+                    </div>
+                </article>
+
+                <!-- Product 11 -->
+                <article class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&q=80&w=400&h=533" alt="Classic Denim Jacket">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Classic Denim Jacket</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                            <span style="font-size: 0.8rem; margin-left:4px; font-weight: 700;">4.9/5</span>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$280</span>
+                        </div>
+                        <button class="btn btn-primary"><span>Add to Cart</span></button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer brutal-footer">
+        <!-- Re-using identical footer logic from index for consistency -->
+        <div class="footer-top">
+            <div class="footer-brandbox">
+                <a href="/" class="brand footer-brand">Sketch N Wear</a>
+                <p class="footer-desc">We have clothes that suit your style and better quality so you can enjoy your shopping.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links-grid">
+                <div class="footer-col">
+                    <h3 class="footer-heading">Company</h3>
+                    <ul>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/features">Features</a></li>
+                        <li><a href="/works">Works</a></li>
+                        <li><a href="/career">Career</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-heading">Help</h3>
+                    <ul>
+                        <li><a href="/support">Customer Support</a></li>
+                        <li><a href="/delivery">Delivery Details</a></li>
+                        <li><a href="/terms">Terms & Conditions</a></li>
+                        <li><a href="/privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <!-- FAQ & Resources omitted for brevity in demo, keeping structure intact -->
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="copyright">Sketch N Wear. All rights reserved.</p>
+            <div class="payment-methods">
+                <span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>PayPal</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
