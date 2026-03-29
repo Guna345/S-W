@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sketch N Wear - Custom T-shirts in any quantity</title>
+    
+    <!-- Google Fonts: Space Grotesk for bold streetwear/brutalist feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=option3">
+</head>
+<body class="streetwear-theme">
+    
+    <!-- Header Navigation -->
+    <header class="header slide-down">
+        <div class="nav-container">
+            <a href="/" class="brand">Sketch N Wear</a>
+            
+            <nav class="main-nav">
+                <a href="/collections" class="nav-link">Shop</a>
+                <a href="/customize" class="nav-link">Customize</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="search-wrap">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="search" placeholder="Search for products..." aria-label="Search for products">
+                </div>
+                
+                <a href="/cart" class="icon-btn" aria-label="Cart"><i data-lucide="shopping-cart"></i></a>
+                <a href="/wishlist" class="icon-btn" aria-label="Wishlist"><i data-lucide="heart"></i></a>
+                <a href="/login" class="icon-btn" aria-label="Account"><i data-lucide="user"></i></a>
+                
+                <button class="menu-btn mobile-only"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero brutal-panel fade-up stagger-1">
+            <div class="hero-content">
+                <div class="badge-tag">NEW DROP</div>
+                <h1 class="hero-title">Custom T-shirts in any quantity</h1>
+                <p class="hero-desc">Easily create and order premium tees for yourself, your team, or events. Shop ready-made or design your own—oversized, polo, classic, or jersey.</p>
+                <div class="btn-group">
+                    <a href="/collections" class="btn btn-primary"><span>Explore T-shirts</span></a>
+                    <a href="/customize" class="btn btn-outline"><span>Design your own</span></a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="image-wrapper brutal-shadow">
+                    <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&h=800&fit=crop" alt="Custom T-shirts">
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features fade-up stagger-2">
+            <div class="feature-card brutal-card">
+                <div class="feature-icon-wrapper"><i data-lucide="shirt" class="feature-icon"></i></div>
+                <h3 class="feature-title">Quality selection</h3>
+                <p class="feature-desc">Oversized, polo, classic, and jersey tees. Premium fabrics and vivid prints for every style.</p>
+            </div>
+            <div class="feature-card brutal-card">
+                <div class="feature-icon-wrapper"><i data-lucide="percent" class="feature-icon"></i></div>
+                <h3 class="feature-title">Good discounts</h3>
+                <p class="feature-desc">Bulk savings on multiple tees. No order minimums—order one or hundreds.</p>
+            </div>
+            <div class="feature-card brutal-card">
+                <div class="feature-icon-wrapper"><i data-lucide="truck" class="feature-icon"></i></div>
+                <h3 class="feature-title">Fast delivery</h3>
+                <p class="feature-desc">Worldwide shipping. We ship in 2–5 business days so you get your tees quickly.</p>
+            </div>
+        </section>
+
+        <!-- Infinite Marquee -->
+        <section class="marquee-wrapper fade-up">
+            <div class="marquee-content">
+                <span>OVERSIZED</span>
+                <span class="dot">✦</span>
+                <span>POLO</span>
+                <span class="dot">✦</span>
+                <span>NORMAL</span>
+                <span class="dot">✦</span>
+                <span>JERSEY</span>
+                <span class="dot">✦</span>
+                <span>OVERSIZED</span>
+                <span class="dot">✦</span>
+                <span>POLO</span>
+                <span class="dot">✦</span>
+                <span>NORMAL</span>
+                <span class="dot">✦</span>
+                <span>JERSEY</span>
+                <span class="dot">✦</span>
+            </div>
+        </section>
+
+        <!-- Shop by Type Section -->
+        <section class="section category-section fade-up">
+            <div class="section-header">
+                <h2 class="section-title">Shop by T-shirt type</h2>
+                <p class="section-desc">Choose from our range of fits—oversized, polo, classic, or jersey. Ready to wear or ready to customize.</p>
+            </div>
+            
+            <div class="grid layout-4">
+                <a href="/collections?variant=oversized" class="category-card brutal-card group-hover">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400&h=500&fit=crop" alt="Oversized">
+                    </div>
+                    <div class="category-pill">OVERSIZED</div>
+                </a>
+                <a href="/collections?variant=polo" class="category-card brutal-card group-hover">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=500&fit=crop" alt="Polo">
+                    </div>
+                    <div class="category-pill">POLO</div>
+                </a>
+                <a href="/collections?variant=normal" class="category-card brutal-card group-hover">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=500&fit=crop" alt="Normal">
+                    </div>
+                    <div class="category-pill">NORMAL</div>
+                </a>
+                <a href="/collections?variant=jersey" class="category-card brutal-card group-hover">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=400&h=500&fit=crop" alt="Jersey">
+                    </div>
+                    <div class="category-pill">JERSEY</div>
+                </a>
+            </div>
+            <div class="section-footer">
+                <a href="/collections" class="btn btn-outline"><span>EXPLORE ALL T-SHIRTS</span></a>
+            </div>
+        </section>
+
+        <!-- New Arrivals Section -->
+        <section class="section product-section fade-up">
+            <h2 class="section-title center">New in T-shirts</h2>
+            
+            <div class="grid layout-4">
+                <!-- Product 1 -->
+                <div class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=533&fit=crop" alt="T-shirt with Tape Details">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">T-shirt with Tape Details</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$120</span>
+                            <span class="old-price">$260</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400&h=533&fit=crop" alt="Oversized Cotton Tee">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Oversized Cotton Tee</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$145</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=533&fit=crop" alt="Polo with Tipping Details">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Polo with Tipping Details</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$180</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400&h=533&fit=crop" alt="Striped T-shirt">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Striped T-shirt</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$120</span>
+                            <span class="old-price">$180</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-footer">
+                <a href="/collections" class="btn btn-outline"><span>VIEW ALL</span></a>
+            </div>
+        </section>
+
+        <!-- Top Selling Section -->
+        <section class="section product-section fade-up">
+            <h2 class="section-title center">Top Selling T-shirts</h2>
+            
+            <div class="grid layout-4">
+                <!-- Top 1 -->
+                <div class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=533&fit=crop" alt="ONE LIFE Graphic T-shirt">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                        <div class="badge-tag accent">-40%</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">ONE LIFE Graphic T-shirt</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$260</span>
+                            <span class="old-price">$300</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top 2 -->
+                <div class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=400&h=533&fit=crop" alt="Graphic T-shirt">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Graphic T-shirt</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$145</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top 3 -->
+                <div class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=533&fit=crop" alt="Gradient Graphic T-shirt">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                        <div class="badge-tag accent">-20%</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Gradient Graphic T-shirt</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$145</span>
+                            <span class="old-price">$260</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top 4 -->
+                <div class="product-card brutal-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400&h=533&fit=crop" alt="Oversized Cotton Tee">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i data-lucide="heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Oversized Cotton Tee</h3>
+                        <div class="rating">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                        </div>
+                        <div class="price-wrap">
+                            <span class="price">$145</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-footer">
+                <a href="/collections" class="btn btn-outline"><span>VIEW ALL</span></a>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section testimonials-section fade-up">
+            <div class="section-header space-between align-center">
+                <h2 class="section-title m-0">Our Happy Customers</h2>
+            </div>
+            
+            <div class="grid layout-3">
+                <article class="testimonial-card brutal-card">
+                    <div class="customer-info">
+                        <span class="customer-name">Sarah M.</span>
+                        <div class="rating small">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">The quality of the tees is amazing! I ordered a custom design and it turned out even better than I expected. Will definitely order again.</p>
+                </article>
+
+                <article class="testimonial-card brutal-card">
+                    <div class="customer-info">
+                        <span class="customer-name">Alex K.</span>
+                        <div class="rating small">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">Fast shipping and great customer support. The collection has something for everyone. Love the minimalist designs.</p>
+                </article>
+
+                <article class="testimonial-card brutal-card">
+                    <div class="customer-info">
+                        <span class="customer-name">James L.</span>
+                        <div class="rating small">
+                            <i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i><i data-lucide="star" class="star filled"></i>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">Best place to get unique tees. The customize option is a game-changer. Highly recommend Sketch N Wear!</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter fade-up">
+            <div class="newsletter-card brutal-card emphasis py-banner">
+                <h2 class="newsletter-title" style="transform: rotate(-2deg);">Stay up to date about our latest offers</h2>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" aria-label="Email for newsletter" required class="brutal-input">
+                    <button type="submit" class="btn btn-inverted"><span>Subscribe to Newsletter</span></button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer brutal-footer">
+        <div class="footer-top">
+            <div class="footer-brandbox">
+                <a href="/" class="brand footer-brand">Sketch N Wear</a>
+                <p class="footer-desc">We have clothes that suit your style and better quality so you can enjoy your shopping.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links-grid">
+                <div class="footer-col">
+                    <h3 class="footer-heading">Company</h3>
+                    <ul>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/features">Features</a></li>
+                        <li><a href="/works">Works</a></li>
+                        <li><a href="/career">Career</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-heading">Help</h3>
+                    <ul>
+                        <li><a href="/support">Customer Support</a></li>
+                        <li><a href="/delivery">Delivery Details</a></li>
+                        <li><a href="/terms">Terms & Conditions</a></li>
+                        <li><a href="/privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-heading">FAQ</h3>
+                    <ul>
+                        <li><a href="/faq/account">Account</a></li>
+                        <li><a href="/faq/deliveries">Manage Deliveries</a></li>
+                        <li><a href="/faq/orders">Orders</a></li>
+                        <li><a href="/faq/payments">Payments</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-heading">Resources</h3>
+                    <ul>
+                        <li><a href="/resources/ebooks">Free eBooks</a></li>
+                        <li><a href="/resources/tutorials">Development Tutorial</a></li>
+                        <li><a href="/resources/blog">How to Blog</a></li>
+                        <li><a href="/resources/playlist">Youtube Playlist</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p class="copyright">Sketch N Wear. All rights reserved.</p>
+            <div class="payment-methods">
+                <span>Visa</span>
+                <span>Mastercard</span>
+                <span>Amex</span>
+                <span>Apple Pay</span>
+                <span>PayPal</span>
+                <span>Google Pay</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
